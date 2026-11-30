@@ -1,4 +1,5 @@
 [
   "eb.net",
-  "72-local-block-audio-capture.rules"
+  "72-local-block-audio-capture.rules",
+  "apply-mic-mitigation.sh"
 ]
