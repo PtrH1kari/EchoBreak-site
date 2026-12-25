@@ -1,219 +1,502 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-season="spring" data-light="day">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIDE//CHANNEL — Website Discovery</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An independent directory for the curious web.">
+<title>SIDE//CHANNEL — An alternative to the usual feed</title>
 <style>
-  :root {
-    color-scheme: light;
-    --paper:#f5f3eb; --ink:#1e2221; --muted:#545b54;
-    --line:#cccfc3; --lime:#e1fc78;
-    --mono:ui-monospace, SFMono-Regular, Consolas, monospace;
-  }
-  * { box-sizing:border-box }
-  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
-  button,input { font:inherit }
-  button { cursor:pointer }
-  a { color:inherit }
-  :focus-visible { outline:3px solid #5162bb; outline-offset:4px }
-  .wrap { width:min(1160px,calc(100% - 32px)); margin:auto }
-  header { border-bottom:1px solid var(--line); padding:14px 0 }
-  .bar,.tools,.section-head,.meta { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
-  .bar,.section-head,.meta { justify-content:space-between }
-  .logo,.label,.section-head p,.meta,footer { font-family:var(--mono) }
-  .logo { font-size:1.15rem; font-weight:900; letter-spacing:-.06em; text-decoration:none }
-  .logo span { color:#49651b }
-  input,button,.visit { border:1px solid var(--line); border-radius:6px; padding:7px 12px }
-  input { width:min(230px,100%); background:#fffdf6; color:var(--ink) }
-  button { background:#fffdf6; color:var(--ink) }
-  button:hover { border-color:var(--ink) }
-  button[aria-pressed="true"] { background:var(--ink); color:#fff }
-  .hero {
-    display:grid; grid-template-columns:1.1fr .9fr; gap:26px;
-    margin:24px 0; padding:clamp(18px,4vw,42px);
-    border-radius:12px; background:#222a26; color:#f8f7ed;
-  }
-  h1 { font-size:clamp(2.45rem,6vw,5.4rem); letter-spacing:-.075em; line-height:.95; margin:16px 0 }
-  h2,h3,p { margin:0 }
-  .hero p { max-width:42ch; color:#d9ded0 }
-  .hero .label { color:var(--lime) }
-  .surprise { margin-top:18px; background:var(--lime); border-color:var(--lime); font-weight:750 }
-  .feature { background:#313b35; border:1px solid #59655c; border-radius:9px; overflow:hidden }
-  .feature .info { padding:14px }
-  .feature h2 { font-size:1.3rem }
-  .feature p { margin:3px 0 10px; font-size:.9rem }
-  .visit { display:inline-block; text-decoration:none; border-color:#849187; font-weight:650; font-size:.85rem }
-  .visit:hover { background:var(--lime); color:var(--ink) }
-  nav { display:flex; gap:8px; overflow:auto; padding:5px 4px 9px; margin:0 -4px }
-  nav button { white-space:nowrap }
-  .section-head { margin:16px 0 12px }
-  .section-head p,.meta { font-size:.75rem; color:var(--muted) }
-  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
-  .card { border:1px solid var(--line); background:#fffdf6; border-radius:9px; overflow:hidden }
-  .card .info { padding:12px }
-  .card h3 { margin:6px 0 3px; font-size:1.12rem }
-  .card h3 a { text-decoration:none }
-  .card h3 a:hover { text-decoration:underline }
-  .card p { color:var(--muted); font-size:.9rem; min-height:3em }
-  .card button { margin-top:10px; font: .75rem var(--mono) }
-  .art {
-    position:relative; display:grid; place-items:center;
-    aspect-ratio: 2 / 1; overflow:hidden; isolation:isolate;
-    background:var(--a); color:var(--b);
-  }
-  .art::before {
-    content:""; position:absolute; inset:0; z-index:-1; opacity:.33;
-    background:repeating-linear-gradient(0deg,transparent 0 4px,currentColor 5px 6px);
-    mask-image:linear-gradient(135deg,transparent 15%,black);
-  }
-  .art::after {
-    content:""; position:absolute; width:48%; height:134%; z-index:-1;
-    border:1px solid currentColor; border-radius:50%; transform:rotate(37deg);
-    box-shadow:0 0 0 12px color-mix(in srgb,currentColor 20%,transparent),
-               0 0 0 25px color-mix(in srgb,currentColor 10%,transparent);
-  }
-  .art strong { font:900 clamp(2.8rem,8vw,5.5rem)/1 var(--mono); letter-spacing:-.13em; padding-right:.13em }
-  .art small { position:absolute; bottom:8px; right:9px; padding:2px 5px; background:#171b19; color:white; font: .7rem var(--mono) }
-  .empty { grid-column:1/-1; padding:20px; border:1px dashed var(--line) }
-  footer { margin-top:30px; padding:16px 0 25px; color:var(--muted); border-top:1px solid var(--line); font-size:.75rem }
-  @media(max-width:780px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
-  @media(max-width:540px) { .hero,.grid { grid-template-columns:1fr } }
+:root {
+  color-scheme:light;
+  --paper:#f6eee5; --panel:#fff9f0; --ink:#242421; --muted:#565953;
+  --line:#a5a092; --deck:#242a29; --deckink:#fff7e9; --deckmuted:#dedbd1;
+  --a:#f37f94; --b:#1a7444; --signal:var(--a);
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+[data-season=summer] { --paper:#f5eee0; --panel:#fffbef; --deck:#163741; --a:#d96629; --b:#0093a5; --signal:#ef9a65 }
+[data-season=autumn] { --paper:#f1e6d3; --panel:#fff5df; --deck:#392920; --a:#bb7125; --b:#ffefae; --signal:var(--b) }
+[data-season=winter] { --paper:#e8edf0; --panel:#f9f9f1; --deck:#12354e; --a:#f99d1b; --b:#12354e; --signal:var(--a) }
+[data-light=night] {
+  color-scheme:dark;
+  --paper:#171b1e; --panel:#21272a; --ink:#f5eddf; --muted:#c1c5bd;
+  --line:#737975; --deck:#10171c;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 system-ui,sans-serif }
+a { color:inherit; text-underline-offset:.2em }
+button,input,select { font:inherit; color:inherit }
+button,select { cursor:pointer }
+button,select,input {
+  border:1px solid var(--line); background:var(--panel); border-radius:3px; padding:.5rem .7rem;
+}
+button:hover,select:hover { border-color:currentColor }
+button[aria-pressed=true],button[aria-current=true] { background:var(--ink); color:var(--paper) }
+button:disabled { opacity:.6; cursor:default }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+h1,h2,h3,p { margin:0 }
+.wrap { width:min(1230px,calc(100% - 32px)); margin-inline:auto }
+.skip { position:absolute; top:0; left:1rem; transform:translateY(-120%); padding:8px; background:var(--panel); z-index:2 }
+.skip:focus { transform:none }
+.mono { font: .75rem/1.4 var(--mono); letter-spacing:.045em; text-transform:uppercase }
+.muted { color:var(--muted) }
+.row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center }
+.between { justify-content:space-between }
+.station { border-block:5px solid var(--ink) double; margin-top:14px; padding:12px 0 }
+.brand { font:1000 clamp(1.4rem,3vw,2.3rem)/1 system-ui; letter-spacing:-.09em; text-decoration:none }
+.brand i { font-style:normal; margin:0 .12em }
+.settings label { display:grid; gap:3px }
+.settings select { padding:.28rem .4rem; font-size:.86rem }
+.hero { display:grid; grid-template-columns:1.25fr 1fr; margin:20px 0; background:var(--deck); color:var(--deckink); border-radius:7px; overflow:hidden }
+.heroCopy { padding:clamp(22px,4.6vw,65px) }
+.onair { color:var(--signal) }
+.onair::before { content:""; display:inline-block; width:.58em; height:.58em; border-radius:50%; background:currentColor; margin-right:.75em }
+h1 { margin:.2em 0; font-size:clamp(2.6rem,7.6vw,7rem); font-weight:950; letter-spacing:-.095em; line-height:.91 }
+.heroCopy p { color:var(--deckmuted); max-width:37ch; margin-block:1.15rem }
+.hot { background:var(--signal); color:#171717; border-color:var(--signal); font-weight:750 }
+.broadcast { margin:16px; display:grid; align-content:start; overflow:hidden; border:1px solid #a69f91; border-radius:4px }
+.broadcastCopy { padding:14px 17px 17px }
+.broadcastCopy h2 { margin:.2em 0 }
+.broadcastCopy p:not(.mono) { color:var(--deckmuted); margin-bottom:8px }
+.art {
+  display:grid; place-items:center; position:relative; overflow:hidden;
+  min-height:112px; aspect-ratio:2.6; isolation:isolate; color:#161717;
+  background:linear-gradient(120deg,var(--a) 0 51%,var(--b) 51%);
+}
+.art::before,.art::after { content:""; position:absolute; z-index:-1; pointer-events:none }
+.art::before { inset:0; background:repeating-linear-gradient(0deg,transparent 0 4px,#0b101326 4px 5px) }
+.art::after { width:60%; aspect-ratio:1; border:1px solid currentColor; border-radius:50%; box-shadow:0 0 0 11px #0b101322,0 0 0 25px #0b10131b; transform:rotate(-26deg) scaleY(.65) }
+.art[data-form="1"]::after { border-radius:0; transform:rotate(-18deg) scale(.72) }
+.art[data-form="2"] { background:repeating-linear-gradient(135deg,var(--a) 0 30px,var(--b) 30px 60px) }
+.art strong { background:#161717; color:#fff4e4; padding:.12em .23em; transform:rotate(-4deg); font:900 clamp(1.7rem,4vw,3.4rem)/1 var(--mono); letter-spacing:-.09em }
+.art small { position:absolute; bottom:6px; right:8px; background:#161717; color:#fff4e4; padding:2px 5px }
+.lower { display:grid; grid-template-columns:minmax(0,1fr) minmax(245px,300px); gap:20px; align-items:start }
+.module { background:var(--panel); border:1px solid var(--line); border-radius:5px; padding:15px }
+.side { display:grid; gap:14px }
+.side h2 { margin:.17em 0 .35em; line-height:1.1; letter-spacing:-.04em }
+.side p { margin-bottom:8px }
+#prompt { border-left:4px solid var(--a); padding:8px 10px; margin:12px 0 }
+#filters { margin:10px 0 15px }
+#filters button { padding:.32rem .56rem; font-size:.9rem }
+#search { width:min(100%,18rem) }
+#feed { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; margin:10px 0 }
+.card { border:1px solid var(--line); border-radius:4px; background:var(--panel); overflow:hidden; display:flex; flex-direction:column }
+.cardBody { display:flex; flex:1; flex-direction:column; gap:.5rem; padding:12px; overflow-wrap:anywhere }
+.card h3 { font-size:1.08rem; line-height:1.2 }
+.cardBody > p:not(.mono) { font-size:.91rem }
+.cardBody > .row { margin-top:auto }
+.card button { font-size:.83rem }
+.empty { grid-column:1/-1; padding:14px; border:1px dashed var(--line) }
+.swatches { display:flex; height:25px; border:1px solid var(--line); margin:.55rem 0 }
+.swatches i { flex:1 }
+#notes { padding-left:1.35rem; overflow-wrap:anywhere }
+#notes li { margin:.65rem 0 }
+#notes button { font-size:.75rem; padding:.18rem .32rem }
+footer { margin-top:24px; border-top:1px solid var(--line); padding:16px 0 26px }
+[hidden] { display:none!important }
+@media(max-width:1050px) { #feed { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:760px) { .lower { grid-template-columns:1fr } .side { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:540px) { .hero,.side { grid-template-columns:1fr } .broadcast { margin-top:0 } }
+@media(max-width:390px) { #feed { grid-template-columns:1fr } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="./index.html">SIDE<span>//</span>CHANNEL</a>
-    <div class="tools">
-      <input id="search" type="search" placeholder="Search the feed…" aria-label="Search websites">
-      <button id="saved" type="button" aria-pressed="false">Saved</button>
-    </div>
+<a class="skip" href="#archive">Skip to discovery</a>
+
+<header class="station wrap row between">
+  <a class="brand" href="#top">SIDE<i>//</i>CHANNEL</a>
+  <div class="settings row">
+    <label class="mono">Season
+      <select id="season">
+        <option value="auto">Auto (Northern Hemisphere)</option>
+        <option value="spring">Spring</option><option value="summer">Summer</option>
+        <option value="autumn">Autumn</option><option value="winter">Winter</option>
+      </select>
+    </label>
+    <label class="mono">Lighting
+      <select id="light">
+        <option value="auto">Follow device</option>
+        <option value="day">Day</option><option value="night">Night</option>
+      </select>
+    </label>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero" aria-labelledby="intro">
-    <div>
-      <div class="label">WEB DISCOVERY / CH. 01</div>
-      <h1 id="intro">Go somewhere<br>weird.</h1>
-      <p>Tune into a radio station across the world, fall into a painting, or just see what’s out there.</p>
-      <button id="surprise" class="surprise" type="button">↻ Surprise me</button>
+<main id="top" class="wrap">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="heroCopy">
+      <p id="edition" class="mono onair"></p>
+      <h1 id="heroTitle">The web is<br>still weird.</h1>
+      <p>Field recordings, impossible museums, very small games. Good places to get a little lost.</p>
+      <button id="tune" class="hot" type="button">↻ Tune elsewhere</button>
     </div>
-    <div class="feature" id="feature" aria-live="polite"></div>
+    <article id="broadcast" class="broadcast" aria-live="polite"></article>
   </section>
 
-  <nav id="filters" aria-label="Website categories"></nav>
-  <div class="section-head">
-    <h2 id="heading">For you</h2>
-    <p id="status" role="status"></p>
+  <div class="lower">
+    <section id="archive" aria-labelledby="heading">
+      <div class="row between">
+        <div>
+          <p class="mono muted">01 / The directory</p>
+          <h2 id="heading">For you</h2>
+        </div>
+        <input id="search" type="search" aria-label="Search the current channel" placeholder="Search this channel…">
+      </div>
+      <nav id="filters" class="row" aria-label="Discovery channels"></nav>
+      <p id="status" class="mono muted" role="status"></p>
+      <div id="feed"></div>
+      <div class="row">
+        <button id="more" type="button" hidden>Show more from the archive</button>
+        <button id="loadLive" type="button" hidden>Load new projects</button>
+        <button id="refreshLive" type="button" hidden>Refresh Live Wire</button>
+      </div>
+      <p id="liveStatus" class="mono muted" role="status"></p>
+    </section>
+
+    <aside class="side" aria-label="Studio and station notes">
+      <section class="module">
+        <p class="mono muted">02 / Signal lab</p>
+        <h2>Make something small</h2>
+        <p>Take an idea away from the screen and see where it goes.</p>
+        <p id="prompt" aria-live="polite"></p>
+        <div class="row">
+          <button id="newPrompt" type="button">Remix</button>
+          <button id="savePrompt" type="button">Keep in notebook</button>
+        </div>
+      </section>
+
+      <section class="module">
+        <p class="mono muted">03 / Field notebook</p>
+        <h2>Things to try</h2>
+        <p id="noNotes" class="muted">Kept prompts appear here.</p>
+        <ol id="notes"></ol>
+        <button id="export" type="button" hidden>Export notes (.txt)</button>
+      </section>
+
+      <section class="module">
+        <p class="mono muted">04 / Color desk</p>
+        <h2 id="colorTitle"></h2>
+        <div id="swatches" class="swatches" aria-hidden="true"></div>
+        <p id="colorNames"></p>
+        <p class="muted">Digital swatches adapted from <a href="https://en.seigensha.com/books/978-4-86152-247-5/" target="_blank" rel="noopener noreferrer">Sanzo Wada’s color dictionary</a>.</p>
+      </section>
+    </aside>
   </div>
-  <section id="feed" class="grid" aria-labelledby="heading"></section>
-  <footer>SIDE//CHANNEL · A small directory for a big internet.</footer>
 </main>
 
+<footer class="wrap mono muted">
+  SIDE//CHANNEL · Independent web directory · Preferences and notebook stay in this browser.
+</footer>
+
 <script>
-const sites = [
-  ["Radio Garden","https://radio.garden/","Listen","Spin the globe and tune into live local radio.","FM","#b9dc86","#20381e"],
-  ["Zoomquilt","https://zoomquilt.org/","Art","Drift through a surreal painting that never stops zooming.","∞","#bdb4ec","#302550"],
-  ["The Deep Sea","https://neal.fun/deep-sea/","Explore","Scroll from the sunlit surface down into the deep ocean.","↓","#234874","#c8f3ff"],
-  ["WindowSwap","https://www.window-swap.com/","Explore","Take a quiet break with a view from someone else’s window.","▣","#edb986","#482d24"],
-  ["The Useless Web","https://theuselessweb.com/","Weird","One button sends you to a wonderfully pointless corner of the web.","?!","#e8a9c8","#54213c"],
-  ["Tokyo Art Beat","https://www.tokyoartbeat.com/en/events/search/eventCategory","Art","Browse Japanese art exhibitions by genre.","TAB","#fae387","#43330d"],
-  ["Wayback Machine","https://search.archive.org/","Explore","Look up snapshots of websites as they used to be.","WWW","#b1d9d2","#16423d"]
-].map(([name,url,tag,desc,mark,bg,fg], id) => ({id,name,url,tag,desc,mark,bg,fg}));
-
+"use strict";
 const $ = id => document.getElementById(id);
-const key = "side-channel-saved-v1";
-let saved = new Set();
-try {
-  const stored = JSON.parse(localStorage.getItem(key) || "[]");
-  if (Array.isArray(stored)) saved = new Set(stored.filter(id => sites[id]?.id === id));
-} catch { /* Still works in memory if storage is unavailable. */ }
+const set = (id, text) => { $(id).textContent = text; };
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
 
-const categories = ["For you", ...new Set(sites.map(s => s.tag))];
-let category = "For you", savedOnly = false, featured = 0;
+const seasons = {
+  spring: { title:"Spring / First print", no:242, colors:["#f37f94","#ae5224","#1a7444","#111314"], names:"Eosine Pink · Burnt Sienna · Diamine Green · Black", cue:"Make it feel like the first warm afternoon." },
+  summer: { title:"Summer / Open frequency", no:1, colors:["#d96629","#0093a5"], names:"English Red · Cerulian Blue", cue:"Borrow a detail from a hot afternoon outdoors." },
+  autumn: { title:"Autumn / Paper archive", no:3, colors:["#bb7125","#ffefae"], names:"Raw Sienna · Pale Lemon Yellow", cue:"Make it feel like something found between two book pages." },
+  winter: { title:"Winter / Low signal", no:2, colors:["#f99d1b","#12354e"], names:"Yellow Orange · Dark Tyrian Blue", cue:"Use one bright detail against a quiet background." }
+};
+const curated = [
+  ["Radio Garden","https://radio.garden/","Sound","Spin a globe and tune into live radio around the world.","FM","summer"],
+  ["Radiooooo","https://radiooooo.com/","Sound","Choose a country and a decade to hear music from a different place and time.","78","autumn"],
+  ["Cities and Memory","https://citiesandmemory.com/","Sound","Hear field recordings alongside artists’ reinterpretations of them.","REC","winter"],
+  ["Music for Airports? Try Poolsuite","https://poolsuite.net/","Sound","Summer radio dressed up like a vintage desktop.","SUN","summer"],
+  ["A Soft Murmur","https://asoftmurmur.com/","Sound","Mix rain, thunder, wind and other ambient sounds into your own background.","RAIN","winter"],
+  ["Zoomquilt","https://zoomquilt.org/","Art","A collaborative painting that keeps unfolding as you zoom through it.","∞","winter"],
+  ["Public Domain Review","https://publicdomainreview.org/","Art","Essays and collections built around curious works from the public domain.","PDR","autumn"],
+  ["The Pudding","https://pudding.cool/","Art","Visual essays that turn cultural questions into things you can explore.","VIS","spring"],
+  ["Tokyo Art Beat","https://www.tokyoartbeat.com/en","Art","Find Japanese exhibitions and read about the art and people behind them.","TAB","spring"],
+  ["UbuWeb","https://ubu.com/","Art","An archive of experimental film, sound and writing. Start with a name you’ve never heard.","UBU","autumn"],
+  ["The Deep Sea","https://neal.fun/deep-sea/","Explore","Scroll down the water column and see what lives at each depth.","↓","winter"],
+  ["WindowSwap","https://www.window-swap.com/","Explore","Spend a few minutes looking out someone else’s window.","▣","spring"],
+  ["OpenStreetMap","https://www.openstreetmap.org/","Explore","Explore a map made by contributors; try finding a footpath you know.","MAP","summer"],
+  ["Open Culture","https://www.openculture.com/","Explore","A long-running guide to free courses, books, film and other cultural resources.","OC","autumn"],
+  ["A Good Movie to Watch: Internet Archive","https://archive.org/details/movies","Explore","Browse moving-image collections, from archival footage to early films.","16MM","winter"],
+  ["Falling Falling","https://fallingfalling.com/","Weird","An abstract audiovisual loop. Start with your volume low.","▼","winter"],
+  ["The Useless Web","https://theuselessweb.com/","Weird","A button that opens one of the web’s gloriously impractical little sites.","?!","summer"],
+  ["Pointer Pointer","https://pointerpointer.com/","Weird","Hold the cursor still. The site finds a photo of someone pointing right at it.","→","spring"],
+  ["Museum of Endangered Sounds","https://savethesounds.info/","Weird","Listen to the noises old devices made before everything started sounding alike.","BEEP","autumn"],
+  ["Cookie Clicker","https://orteil.dashnet.org/cookieclicker/","Play","Click a cookie and watch an absurdly elaborate economy grow around it.","CC","autumn"],
+  ["A Dark Room","https://adarkroom.doublespeakgames.com/","Play","A text adventure that begins with nothing more than a cold room and a fire.","FIRE","winter"],
+  ["Little Alchemy 2","https://littlealchemy2.com/","Play","Combine ordinary elements and see how many strange things emerge.","LAB","spring"],
+  ["GeoGuessr’s quieter cousin: OpenGuessr","https://openguessr.com/","Play","Look around a street-view scene and work out where you’ve landed.","GEO","summer"],
+  ["Bandcamp Daily","https://daily.bandcamp.com/","Sound","Find independent records through scene guides, interviews and editorial picks.","BC","summer"]
+].map(([name,url,tag,desc,mark,season],i) =>
+  ({ id:"c"+i,name,url,tag,desc,mark,season,form:i%3 }));
 
-function artwork(s) {
-  return `<div class="art" style="--a:${s.bg};--b:${s.fg}" aria-hidden="true">
-    <strong>${s.mark}</strong><small>CH ${String(s.id+1).padStart(2,"0")}</small>
-  </div>`;
+const defaults = { season:"auto", light:"auto", saved:[], visits:[], notes:[] };
+let state;
+try { state = {...defaults,...(JSON.parse(localStorage.getItem("side-channel-station-v2")) || {})}; }
+catch { state = {...defaults}; }
+function persist() {
+  try { localStorage.setItem("side-channel-station-v2",JSON.stringify(state)); }
+  catch { /* Keep the current session usable. */ }
+}
+function safeUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" && !u.username && !u.password ? u : null;
+  } catch { return null; }
+}
+function liveItem(url,name) {
+  const u = safeUrl(url);
+  if (!u || typeof name !== "string" || !name.trim()) return null;
+  u.hash = "";
+  return { id:"l:"+u.href,url:u.href,name:name.slice(0,170),tag:"Live",
+    desc:"Community-submitted project from Show HN. Not an editorial pick.",
+    mark:"WIRE",form:2 };
+}
+const curatedById = new Map(curated.map(s => [s.id,s]));
+const saved = new Map();
+for (const item of Array.isArray(state.saved) ? state.saved : []) {
+  if (!item || typeof item !== "object") continue;
+  const s = curatedById.get(item.id) || liveItem(item.url,item.name);
+  if (s) saved.set(s.id,s);
+}
+state.visits = (Array.isArray(state.visits) ? state.visits : []).filter(id => curatedById.has(id)).slice(-60);
+state.notes = (Array.isArray(state.notes) ? state.notes : []).filter(n => typeof n === "string").slice(0,100);
+if (!Object.hasOwn(seasons,state.season)) state.season = "auto";
+if (!["day","night"].includes(state.light)) state.light = "auto";
+
+const dark = matchMedia("(prefers-color-scheme: dark)");
+let season, edition, broadcast, broadcastLabel, tuned = new Set();
+let view = "For you", limit = 9, remix = 0;
+const now = new Date();
+const today = [now.getFullYear(),now.getMonth()+1,now.getDate()].join("-");
+const hash = str => Array.from(str).reduce((h,c) => (Math.imul(h,31)+c.codePointAt(0))>>>0, 0);
+
+function theme() {
+  const month = new Date().getMonth();
+  season = state.season === "auto"
+    ? ["winter","spring","summer","autumn"][Math.floor(((month+1)%12)/3)]
+    : state.season;
+  edition = state.light === "auto" ? (dark.matches ? "night" : "day") : state.light;
+  document.documentElement.dataset.season = season;
+  document.documentElement.dataset.light = edition;
+  const p = seasons[season];
+  set("edition",`${p.title} / ${edition === "night" ? "Night edition" : "Day edition"}`);
+  set("colorTitle",`${p.title.split(" / ")[0]} palette · No. ${p.no}`);
+  set("colorNames",p.names);
+  $("swatches").replaceChildren(...p.colors.map(color => {
+    const swatch = el("i"); swatch.style.backgroundColor = color; return swatch;
+  }));
+}
+function art(s) {
+  const d = el("div",null,"art");
+  d.dataset.form = s.form;
+  d.setAttribute("aria-hidden","true");
+  d.append(el("strong",s.mark),el("small",s.tag,"mono"));
+  return d;
+}
+function link(s,label) {
+  const a = el("a",label);
+  const u = safeUrl(s.url);
+  if (!u) return a;
+  a.href = u.href;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.addEventListener("click",() => {
+    if (!curatedById.has(s.id)) return;
+    state.visits = [...state.visits.filter(id => id !== s.id),s.id].slice(-60);
+    persist();
+  });
+  return a;
+}
+function showBroadcast(s,label) {
+  broadcast = s;
+  broadcastLabel = label;
+  tuned.add(s.id);
+  const copy = el("div",null,"broadcastCopy");
+  copy.append(el("p",label+" / "+s.tag,"mono onair"),el("h2",s.name),
+    el("p",s.desc),link(s,"Visit website ↗"));
+  $("broadcast").replaceChildren(art(s),copy);
+}
+function daily() {
+  const picks = curated.filter(s => s.season === season);
+  tuned = new Set();
+  showBroadcast(picks[hash(today+season)%picks.length],"Today’s broadcast");
 }
 
-function showFeature(s) {
-  featured = s.id;
-  $("feature").innerHTML = `${artwork(s)}
-    <div class="info"><div class="label">TUNED IN / ${s.tag.toUpperCase()}</div>
-    <h2>${s.name}</h2><p>${s.desc}</p>
-    <a class="visit" href="${s.url}" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div>`;
-}
+const views = ["For you","Art","Sound","Explore","Play","Weird","Saved","Live Wire"];
+const tabs = new Map();
+let live = [], page = 0, snapshot, hasNext = true, loading = false, liveMessage = "";
 
-function matches() {
-  const q = $("search").value.trim().toLowerCase();
+function signals() {
   const weights = new Map();
-  for (const s of sites) {
-    if (saved.has(s.id)) weights.set(s.tag, (weights.get(s.tag) || 0) + 1);
+  for (const id of state.visits) {
+    const s = curatedById.get(id);
+    weights.set(s.tag,(weights.get(s.tag)||0)+1);
   }
-  return sites.filter(s =>
-    (savedOnly ? saved.has(s.id) : category === "For you" || s.tag === category) &&
-    `${s.name} ${s.tag} ${s.desc} ${new URL(s.url).hostname}`.toLowerCase().includes(q)
-  ).sort((a,b) =>
-    savedOnly || category !== "For you" ? a.id-b.id :
-    (weights.get(b.tag) || 0) - (weights.get(a.tag) || 0) || a.id-b.id
-  );
+  for (const s of saved.values()) if (curatedById.has(s.id)) {
+    weights.set(s.tag,(weights.get(s.tag)||0)+4);
+  }
+  return weights;
 }
-
+function card(s,weights) {
+  const out = el("article",null,"card");
+  const body = el("div",null,"cardBody");
+  const host = safeUrl(s.url).hostname.replace(/^www\./,"");
+  const title = el("h3"); title.append(link(s,s.name+" ↗"));
+  const why = saved.has(s.id) ? "In your saved dial"
+    : s.tag === "Live" ? "Community submission"
+    : view === "For you" && weights.get(s.tag) ? "More from a channel you explore"
+    : season === s.season ? "Selected for this edition" : "From the station archive";
+  const save = el("button",saved.has(s.id) ? "✓ Saved" : "+ Save");
+  save.type = "button";
+  save.dataset.save = s.id;
+  save.setAttribute("aria-label","Save "+s.name);
+  save.setAttribute("aria-pressed",String(saved.has(s.id)));
+  save.addEventListener("click",() => {
+    if (saved.has(s.id)) saved.delete(s.id); else saved.set(s.id,s);
+    state.saved = [...saved.values()];
+    persist();
+    render(s.id);
+  });
+  const row = el("div",null,"row"); row.append(save);
+  body.append(el("p",`${s.tag} / ${host}`,"mono muted"),title,el("p",s.desc),
+    el("p",why,"mono muted"),row);
+  out.append(art(s),body);
+  return out;
+}
 function render(focusId) {
-  const list = matches();
-  $("heading").textContent = savedOnly ? "Saved sites" : category;
-  $("saved").setAttribute("aria-pressed", String(savedOnly));
-  $("saved").textContent = `Saved (${saved.size})`;
-  $("status").textContent = `${list.length} ${list.length === 1 ? "site" : "sites"}` +
-    (!savedOnly && category === "For you" && saved.size ? " · Ranked by your saves" : "");
-  for (const b of $("filters").querySelectorAll("button")) {
-    b.setAttribute("aria-pressed", String(!savedOnly && b.textContent === category));
-  }
-  $("feed").innerHTML = list.map(s => `<article class="card">
-    ${artwork(s)}
-    <div class="info">
-      <div class="meta"><span>${s.tag.toUpperCase()}</span><span>${new URL(s.url).hostname}</span></div>
-      <h3><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a></h3>
-      <p>${s.desc}</p>
-      <button type="button" data-id="${s.id}" aria-label="Save ${s.name}"
-        aria-pressed="${saved.has(s.id)}">${saved.has(s.id) ? "✓ Saved" : "+ Save"}</button>
-    </div>
-  </article>`).join("") || `<p class="empty">${savedOnly && !saved.size
-    ? "No saves yet. Head back to the feed and save a site you like."
-    : "Nothing matches. Try another search or category."}</p>`;
+  const query = $("search").value.trim().toLowerCase();
+  const weights = signals();
+  const score = s => (weights.get(s.tag)||0) + (s.season === season ? 2 : 0);
+  const base = view === "Live Wire" ? live : view === "Saved" ? [...saved.values()]
+    : view === "For you" ? [...curated].sort((a,b) =>
+        score(b)-score(a) || hash(today+a.id)-hash(today+b.id))
+      : curated.filter(s => s.tag === view);
+  const filtered = base.filter(s =>
+    `${s.name} ${s.tag} ${s.desc} ${safeUrl(s.url).hostname}`.toLowerCase().includes(query));
+  const visible = filtered.slice(0,limit);
+  set("heading",view);
+  set("status",`Showing ${visible.length} of ${filtered.length} ${view==="Live Wire" ? "loaded projects" : "sites"}`);
+  for (const [label,b] of tabs) b.setAttribute("aria-pressed",String(label===view));
+  const empty = query ? "No matches in this channel. Try a different search."
+    : view === "Live Wire" ? "New projects from Show HN. Load a batch when you’re ready."
+    : "Save a site to start your own dial.";
+  $("feed").replaceChildren(...(visible.length ? visible.map(s => card(s,weights)) : [el("p",empty,"empty")]));
+  $("more").hidden = visible.length >= filtered.length;
+  set("more",view === "Live Wire" ? "Show more loaded projects" : "Show more sites");
+  $("loadLive").hidden = view !== "Live Wire" || !hasNext;
+  $("refreshLive").hidden = view !== "Live Wire" || !snapshot;
+  $("loadLive").disabled = $("refreshLive").disabled = loading;
+  set("loadLive",page ? "Fetch older projects" : "Load new projects");
+  set("liveStatus",view === "Live Wire" ? liveMessage : "");
   if (focusId !== undefined) {
-    ($("feed").querySelector(`[data-id="${focusId}"]`) || $("saved")).focus();
+    const b = [...$("feed").querySelectorAll("[data-save]")].find(x => x.dataset.save === focusId);
+    (b || tabs.get(view)).focus();
   }
 }
-
-for (const tag of categories) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = tag;
-  b.addEventListener("click", () => { category = tag; savedOnly = false; render(); });
-  $("filters").append(b);
+for (const label of views) {
+  const b = el("button",label); b.type = "button";
+  b.addEventListener("click",() => { view=label; limit=9; $("search").value=""; render(); });
+  tabs.set(label,b); $("filters").append(b);
 }
-$("search").addEventListener("input", () => render());
-$("saved").addEventListener("click", () => { savedOnly = !savedOnly; render(); });
-$("feed").addEventListener("click", e => {
-  const b = e.target.closest("button[data-id]");
-  if (!b) return;
-  const id = Number(b.dataset.id);
-  saved.has(id) ? saved.delete(id) : saved.add(id);
-  try { localStorage.setItem(key, JSON.stringify([...saved])); } catch {}
-  render(id);
-});
-$("surprise").addEventListener("click", () => {
-  const pool = matches().filter(s => s.id !== featured);
-  const picks = pool.length ? pool : sites.filter(s => s.id !== featured);
-  showFeature(picks[Math.floor(Math.random() * picks.length)]);
-});
-showFeature(sites[0]);
-render();
+$("search").addEventListener("input",() => { limit=9; render(); });
+$("more").onclick = () => { limit+=9; render(); };
+$("tune").onclick = () => {
+  const channel = curated.filter(s => s.tag === view);
+  const pool = channel.length ? channel : curated;
+  let next = pool.filter(s => !tuned.has(s.id));
+  if (!next.length) {
+    tuned.clear();
+    next = pool.filter(s => s.id !== broadcast.id);
+  }
+  showBroadcast(next[Math.floor(Math.random()*next.length)] || pool[0],"Off the dial");
+};
+
+async function fetchLive(reset=false) {
+  if (loading || (!reset && !hasNext)) return;
+  loading = true;
+  const target = reset ? 0 : page;
+  const cutoff = reset || !snapshot ? Math.floor(Date.now()/1000) : snapshot;
+  liveMessage = "Loading Show HN projects…";
+  render();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(),10000);
+  try {
+    const url = new URL("https://hn.algolia.com/api/v1/search_by_date");
+    url.search = new URLSearchParams({tags:"show_hn",page:String(target),hitsPerPage:"24",
+      numericFilters:`created_at_i<=${cutoff}`});
+    const response = await fetch(url,{signal:controller.signal,credentials:"omit"});
+    if (!response.ok) throw Error("Feed unavailable");
+    const data = await response.json();
+    if (!Array.isArray(data.hits) || !Number.isInteger(data.nbPages)) throw Error("Invalid feed");
+    const unique = new Map((reset ? [] : live).map(s => [s.id,s]));
+    let added = 0;
+    for (const hit of data.hits) {
+      const s = liveItem(hit.url,String(hit.title||"").replace(/^Show HN:\s*/i,""));
+      if (s && !unique.has(s.id)) { unique.set(s.id,s); added++; }
+    }
+    live = [...unique.values()];
+    page = target+1; snapshot = cutoff; hasNext = page<data.nbPages;
+    if (reset) limit=9;
+    liveMessage = `${added} new ${added===1 ? "project" : "projects"} in this batch.` +
+      (hasNext ? "" : " End of this snapshot; refresh later for newer submissions.");
+  } catch {
+    liveMessage = "Live Wire didn’t load. Try again, or explore the curated archive.";
+  } finally {
+    clearTimeout(timer); loading=false; render();
+  }
+}
+$("loadLive").onclick = () => fetchLive();
+$("refreshLive").onclick = () => fetchLive(true);
+
+const formats = ["a pocket zine","a one-page website","a 30-second radio ident","a tiny museum label","a foldout map","a set of three postcards"];
+const subjects = ["a sound that might disappear","a tool nobody repairs anymore","the view from an unfamiliar window","a color with a strange name","an overlooked street corner","a memory of using the early web"];
+const constraints = ["Use just two colors and one typeface.","Include a small mistake and leave it in.","Tell the story in reverse order.","Use one real observation and mark anything you invent.","Make a version that fits on a receipt.","Leave one part intentionally blank."];
+let currentPrompt;
+function prompt() {
+  const n = (hash(today+season)+remix*73)%216;
+  currentPrompt = `Make ${formats[n%6]} about ${subjects[Math.floor(n/6)%6]}. ${constraints[Math.floor(n/36)]} ${seasons[season].cue}`;
+  set("prompt",currentPrompt);
+  const kept = state.notes.includes(currentPrompt);
+  $("savePrompt").disabled = kept;
+  set("savePrompt",kept ? "In notebook" : "Keep in notebook");
+}
+function notes() {
+  $("noNotes").hidden = state.notes.length>0;
+  $("export").hidden = !state.notes.length;
+  $("notes").replaceChildren(...state.notes.map((text,i) => {
+    const li = el("li",text+" ");
+    const b = el("button","Remove");
+    b.type = "button"; b.setAttribute("aria-label","Remove note "+(i+1));
+    b.onclick = () => { state.notes.splice(i,1); persist(); notes(); prompt(); $("newPrompt").focus(); };
+    li.append(b);
+    return li;
+  }));
+}
+$("newPrompt").onclick = () => { remix++; prompt(); };
+$("savePrompt").onclick = () => {
+  if (state.notes.includes(currentPrompt)) return;
+  state.notes = [currentPrompt,...state.notes];
+  persist(); notes(); prompt(); $("newPrompt").focus();
+};
+$("export").onclick = () => {
+  const text = "SIDE//CHANNEL — Field notebook\n\n"+state.notes.map((s,i)=>`${i+1}. ${s}`).join("\n\n");
+  const url = URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  const a = el("a"); a.href=url; a.download="side-channel-notes.txt";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+$("season").value = state.season;
+$("light").value = state.light;
+$("season").onchange = () => {
+  state.season=$("season").value; persist(); theme(); daily(); remix=0; prompt(); render();
+};
+$("light").onchange = () => { state.light=$("light").value; persist(); theme(); };
+dark.addEventListener("change",theme);
+
+theme(); daily(); prompt(); notes(); render();
 </script>
 </body>
 </html>
