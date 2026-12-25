@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIDE//CHANNEL — Website Discovery</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper:#f5f3eb; --ink:#1e2221; --muted:#545b54;
+    --line:#cccfc3; --lime:#e1fc78;
+    --mono:ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+  button,input { font:inherit }
+  button { cursor:pointer }
+  a { color:inherit }
+  :focus-visible { outline:3px solid #5162bb; outline-offset:4px }
+  .wrap { width:min(1160px,calc(100% - 32px)); margin:auto }
+  header { border-bottom:1px solid var(--line); padding:14px 0 }
+  .bar,.tools,.section-head,.meta { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+  .bar,.section-head,.meta { justify-content:space-between }
+  .logo,.label,.section-head p,.meta,footer { font-family:var(--mono) }
+  .logo { font-size:1.15rem; font-weight:900; letter-spacing:-.06em; text-decoration:none }
+  .logo span { color:#49651b }
+  input,button,.visit { border:1px solid var(--line); border-radius:6px; padding:7px 12px }
+  input { width:min(230px,100%); background:#fffdf6; color:var(--ink) }
+  button { background:#fffdf6; color:var(--ink) }
+  button:hover { border-color:var(--ink) }
+  button[aria-pressed="true"] { background:var(--ink); color:#fff }
+  .hero {
+    display:grid; grid-template-columns:1.1fr .9fr; gap:26px;
+    margin:24px 0; padding:clamp(18px,4vw,42px);
+    border-radius:12px; background:#222a26; color:#f8f7ed;
+  }
+  h1 { font-size:clamp(2.45rem,6vw,5.4rem); letter-spacing:-.075em; line-height:.95; margin:16px 0 }
+  h2,h3,p { margin:0 }
+  .hero p { max-width:42ch; color:#d9ded0 }
+  .hero .label { color:var(--lime) }
+  .surprise { margin-top:18px; background:var(--lime); border-color:var(--lime); font-weight:750 }
+  .feature { background:#313b35; border:1px solid #59655c; border-radius:9px; overflow:hidden }
+  .feature .info { padding:14px }
+  .feature h2 { font-size:1.3rem }
+  .feature p { margin:3px 0 10px; font-size:.9rem }
+  .visit { display:inline-block; text-decoration:none; border-color:#849187; font-weight:650; font-size:.85rem }
+  .visit:hover { background:var(--lime); color:var(--ink) }
+  nav { display:flex; gap:8px; overflow:auto; padding:5px 4px 9px; margin:0 -4px }
+  nav button { white-space:nowrap }
+  .section-head { margin:16px 0 12px }
+  .section-head p,.meta { font-size:.75rem; color:var(--muted) }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+  .card { border:1px solid var(--line); background:#fffdf6; border-radius:9px; overflow:hidden }
+  .card .info { padding:12px }
+  .card h3 { margin:6px 0 3px; font-size:1.12rem }
+  .card h3 a { text-decoration:none }
+  .card h3 a:hover { text-decoration:underline }
+  .card p { color:var(--muted); font-size:.9rem; min-height:3em }
+  .card button { margin-top:10px; font: .75rem var(--mono) }
+  .art {
+    position:relative; display:grid; place-items:center;
+    aspect-ratio: 2 / 1; overflow:hidden; isolation:isolate;
+    background:var(--a); color:var(--b);
+  }
+  .art::before {
+    content:""; position:absolute; inset:0; z-index:-1; opacity:.33;
+    background:repeating-linear-gradient(0deg,transparent 0 4px,currentColor 5px 6px);
+    mask-image:linear-gradient(135deg,transparent 15%,black);
+  }
+  .art::after {
+    content:""; position:absolute; width:48%; height:134%; z-index:-1;
+    border:1px solid currentColor; border-radius:50%; transform:rotate(37deg);
+    box-shadow:0 0 0 12px color-mix(in srgb,currentColor 20%,transparent),
+               0 0 0 25px color-mix(in srgb,currentColor 10%,transparent);
+  }
+  .art strong { font:900 clamp(2.8rem,8vw,5.5rem)/1 var(--mono); letter-spacing:-.13em; padding-right:.13em }
+  .art small { position:absolute; bottom:8px; right:9px; padding:2px 5px; background:#171b19; color:white; font: .7rem var(--mono) }
+  .empty { grid-column:1/-1; padding:20px; border:1px dashed var(--line) }
+  footer { margin-top:30px; padding:16px 0 25px; color:var(--muted); border-top:1px solid var(--line); font-size:.75rem }
+  @media(max-width:780px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media(max-width:540px) { .hero,.grid { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./index.html">SIDE<span>//</span>CHANNEL</a>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search the feed…" aria-label="Search websites">
+      <button id="saved" type="button" aria-pressed="false">Saved</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="intro">
+    <div>
+      <div class="label">WEB DISCOVERY / CH. 01</div>
+      <h1 id="intro">Go somewhere<br>weird.</h1>
+      <p>Tune into a radio station across the world, fall into a painting, or just see what’s out there.</p>
+      <button id="surprise" class="surprise" type="button">↻ Surprise me</button>
+    </div>
+    <div class="feature" id="feature" aria-live="polite"></div>
+  </section>
+
+  <nav id="filters" aria-label="Website categories"></nav>
+  <div class="section-head">
+    <h2 id="heading">For you</h2>
+    <p id="status" role="status"></p>
+  </div>
+  <section id="feed" class="grid" aria-labelledby="heading"></section>
+  <footer>SIDE//CHANNEL · A small directory for a big internet.</footer>
+</main>
+
+<script>
+const sites = [
+  ["Radio Garden","https://radio.garden/","Listen","Spin the globe and tune into live local radio.","FM","#b9dc86","#20381e"],
+  ["Zoomquilt","https://zoomquilt.org/","Art","Drift through a surreal painting that never stops zooming.","∞","#bdb4ec","#302550"],
+  ["The Deep Sea","https://neal.fun/deep-sea/","Explore","Scroll from the sunlit surface down into the deep ocean.","↓","#234874","#c8f3ff"],
+  ["WindowSwap","https://www.window-swap.com/","Explore","Take a quiet break with a view from someone else’s window.","▣","#edb986","#482d24"],
+  ["The Useless Web","https://theuselessweb.com/","Weird","One button sends you to a wonderfully pointless corner of the web.","?!","#e8a9c8","#54213c"],
+  ["Tokyo Art Beat","https://www.tokyoartbeat.com/en/events/search/eventCategory","Art","Browse Japanese art exhibitions by genre.","TAB","#fae387","#43330d"],
+  ["Wayback Machine","https://search.archive.org/","Explore","Look up snapshots of websites as they used to be.","WWW","#b1d9d2","#16423d"]
+].map(([name,url,tag,desc,mark,bg,fg], id) => ({id,name,url,tag,desc,mark,bg,fg}));
+
+const $ = id => document.getElementById(id);
+const key = "side-channel-saved-v1";
+let saved = new Set();
+try {
+  const stored = JSON.parse(localStorage.getItem(key) || "[]");
+  if (Array.isArray(stored)) saved = new Set(stored.filter(id => sites[id]?.id === id));
+} catch { /* Still works in memory if storage is unavailable. */ }
+
+const categories = ["For you", ...new Set(sites.map(s => s.tag))];
+let category = "For you", savedOnly = false, featured = 0;
+
+function artwork(s) {
+  return `<div class="art" style="--a:${s.bg};--b:${s.fg}" aria-hidden="true">
+    <strong>${s.mark}</strong><small>CH ${String(s.id+1).padStart(2,"0")}</small>
+  </div>`;
+}
+
+function showFeature(s) {
+  featured = s.id;
+  $("feature").innerHTML = `${artwork(s)}
+    <div class="info"><div class="label">TUNED IN / ${s.tag.toUpperCase()}</div>
+    <h2>${s.name}</h2><p>${s.desc}</p>
+    <a class="visit" href="${s.url}" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div>`;
+}
+
+function matches() {
+  const q = $("search").value.trim().toLowerCase();
+  const weights = new Map();
+  for (const s of sites) {
+    if (saved.has(s.id)) weights.set(s.tag, (weights.get(s.tag) || 0) + 1);
+  }
+  return sites.filter(s =>
+    (savedOnly ? saved.has(s.id) : category === "For you" || s.tag === category) &&
+    `${s.name} ${s.tag} ${s.desc} ${new URL(s.url).hostname}`.toLowerCase().includes(q)
+  ).sort((a,b) =>
+    savedOnly || category !== "For you" ? a.id-b.id :
+    (weights.get(b.tag) || 0) - (weights.get(a.tag) || 0) || a.id-b.id
+  );
+}
+
+function render(focusId) {
+  const list = matches();
+  $("heading").textContent = savedOnly ? "Saved sites" : category;
+  $("saved").setAttribute("aria-pressed", String(savedOnly));
+  $("saved").textContent = `Saved (${saved.size})`;
+  $("status").textContent = `${list.length} ${list.length === 1 ? "site" : "sites"}` +
+    (!savedOnly && category === "For you" && saved.size ? " · Ranked by your saves" : "");
+  for (const b of $("filters").querySelectorAll("button")) {
+    b.setAttribute("aria-pressed", String(!savedOnly && b.textContent === category));
+  }
+  $("feed").innerHTML = list.map(s => `<article class="card">
+    ${artwork(s)}
+    <div class="info">
+      <div class="meta"><span>${s.tag.toUpperCase()}</span><span>${new URL(s.url).hostname}</span></div>
+      <h3><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a></h3>
+      <p>${s.desc}</p>
+      <button type="button" data-id="${s.id}" aria-label="Save ${s.name}"
+        aria-pressed="${saved.has(s.id)}">${saved.has(s.id) ? "✓ Saved" : "+ Save"}</button>
+    </div>
+  </article>`).join("") || `<p class="empty">${savedOnly && !saved.size
+    ? "No saves yet. Head back to the feed and save a site you like."
+    : "Nothing matches. Try another search or category."}</p>`;
+  if (focusId !== undefined) {
+    ($("feed").querySelector(`[data-id="${focusId}"]`) || $("saved")).focus();
+  }
+}
+
+for (const tag of categories) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = tag;
+  b.addEventListener("click", () => { category = tag; savedOnly = false; render(); });
+  $("filters").append(b);
+}
+$("search").addEventListener("input", () => render());
+$("saved").addEventListener("click", () => { savedOnly = !savedOnly; render(); });
+$("feed").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  const id = Number(b.dataset.id);
+  saved.has(id) ? saved.delete(id) : saved.add(id);
+  try { localStorage.setItem(key, JSON.stringify([...saved])); } catch {}
+  render(id);
+});
+$("surprise").addEventListener("click", () => {
+  const pool = matches().filter(s => s.id !== featured);
+  const picks = pool.length ? pool : sites.filter(s => s.id !== featured);
+  showFeature(picks[Math.floor(Math.random() * picks.length)]);
+});
+showFeature(sites[0]);
+render();
+</script>
+</body>
+</html>
